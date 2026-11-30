@@ -23,7 +23,10 @@ In this lab, you will build a Windows 11 **Reference VM** in Hyper-V, inspect it
 **Scenario:** Windows 11 requires UEFI firmware (Generation 2), Secure Boot, and a Trusted Platform Module (TPM 2.0). You will prepare a clean Hyper-V virtual machine before booting the installer.
 
 1. **Obtain the Windows 11 ISO:**
-   * Check with your instructor for a locally cached Windows 11 ISO on the lab machine, or download it from [Microsoft: Download Windows 11](https://www.microsoft.com/software-download/windows11) (**Windows 11 (multi-edition ISO)** → **English** → **64-bit Download**).
+   Check with your instructor for a locally cached Windows 11 ISO on the lab machine, or download an official 64-bit English ISO from any of these options:
+   * **Standard Multi-Edition ISO (Home/Pro/Edu):** [Microsoft: Download Windows 11](https://www.microsoft.com/software-download/windows11) (**Windows 11 (multi-edition ISO)** → **English** → **64-bit Download**)
+   * **Windows 11 Enterprise (90-Day Evaluation):** [Microsoft Evaluation Center – Windows 11 Enterprise](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-11-enterprise)
+   * **Azure Education (NSCC Student Software):** [Azure Education Portal](https://portal.azure.com/#view/Microsoft_Azure_Education/EducationMenuBlade/~/overview) *(sign in with your NSCC account → **Software** → search **Windows 11**)*
 2. **Launch Hyper-V Manager:**
    * Click **Start**, type `Hyper-V Manager`, and open it.
    * In the **Actions** pane on the right, click **New > Virtual Machine**.
