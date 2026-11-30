@@ -205,26 +205,27 @@ Finally, we'll look at a *temporary* startup key.
 
 #### Part A – Creating and Finding an Event (Event Viewer)
 
-First, we need to create an event so we have something specific to look for.
+First, we need to make sure Task Scheduler logging is enabled, then create an event so we have something specific to look for.
 
 1.  If necessary, startup your computer and sign in.
-2.  Click the **Start** button, type `Task Scheduler`, and click **Open**.
-3.  In the Task Scheduler window, click **Action** on the menu bar and select **Create Basic Task...**
-4.  For the "Name", type `Lab 8 Test Task` and click **Next**.
-5.  For the "Trigger", select **One time** and click **Next**.
-6.  Accept the default "Start" time and click **Next**.
-7.  For the "Action", select **Start a program** and click **Next**.
-8.  In the "Program/script" box, type `cmd.exe` and click **Next**.
-9.  On the "Summary" screen, review your task. **Screenshot this summary window!** Click **Finish**.
-10. In the main Task Scheduler window, find your `Lab 8 Test Task` in the list. Right-click it and select **Run**. A `cmd` window will flash open and close.
-11. Now, find the task again, right-click it, and select **Delete**. Click **Yes**.
-12. Close Task Scheduler. We have now created (and deleted) a task, and this activity is logged in the Event Viewer.
+2.  Click the **Start** button, type `event`, and click **Event Viewer**.
+3.  In the left navigation pane, expand **Applications and Services Logs** → **Microsoft** → **Windows** → **TaskScheduler**, and click **Operational**.
+    * **Important:** On Windows 11, the `TaskScheduler/Operational` log is **disabled by default**. In the **Actions** pane on the right, click **Enable Log** *(if it says "Disable Log", it is already enabled)*.
+4.  Now click the **Start** button, type `Task Scheduler`, and click **Open**.
+5.  In the Task Scheduler window, click **Action** on the menu bar and select **Create Basic Task...**
+6.  For the "Name", type `Lab 8 Test Task` and click **Next**.
+7.  For the "Trigger", select **One time** and click **Next**.
+8.  Accept the default "Start" time and click **Next**.
+9.  For the "Action", select **Start a program** and click **Next**.
+10. In the "Program/script" box, type `cmd.exe` and click **Next**.
+11. On the "Summary" screen, review your task. **Screenshot this summary window!** Click **Finish**.
+12. In the main Task Scheduler window, find your `Lab 8 Test Task` in the list. Right-click it and select **Run**. A `cmd` window will flash open and close.
+13. Now, find the task again, right-click it, and select **Delete**. Click **Yes**.
+14. Close Task Scheduler. We have now created (and deleted) a task, and this activity is logged in the Event Viewer.
 
 Now, let's find the logs for what we just did.
 
-13. Click the **Start** button, type `event`, and then click **Event Viewer**.
-14. In the left navigation pane, expand **Applications and Services Logs**, then expand **Microsoft**, then **Windows**.
-15. Scroll all the way down and find **TaskScheduler**. Expand it and click on the **Operational** log.
+15. Return to **Event Viewer** (**Applications and Services Logs → Microsoft → Windows → TaskScheduler → Operational**) and press **F5** (Refresh).
 16. In the center pane, you will see a list of all recent task events. The top events should be the ones you just performed.
 17. Look for an event with **Event ID 106** (Task registered) and the "Task Name" `Lab 8 Test Task`. Double-click it to see the details. **Screenshot the General tab for this event!**
 18. Close the event details. Now find the event with **Event ID 200** (Action started) and **Event ID 107** (Task deleted). This is the exact record of your activity.
