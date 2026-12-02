@@ -97,6 +97,12 @@ Now that you are in Audit Mode with elevated Administrator privileges, inspect t
 
 **Scenario:** Before a reference VM can be captured with `dism /Capture-Image` or cloned, **Sysprep** must remove machine-specific identifiers (including the computer **SID**) and reset the system to OOBE.
 
+> **Important (Windows 11 `24H2`/`25H2` BitLocker Check – Error `0x80310039`):** Windows 11 with TPM enabled may automatically turn on BitLocker / Device Encryption on `C:`, which blocks Sysprep (`ValidateBitLockerState`). Before running Sysprep, run this in **PowerShell / Terminal (Admin)** and wait until `manage-bde -status C:` shows **`Fully Decrypted`**:
+> ```powershell
+> manage-bde -off C:
+> manage-bde -status C:
+> ```
+
 1. Return to the **System Preparation Tool (Sysprep)** window *(if you closed it, open `C:\Windows\System32\Sysprep\sysprep.exe`)*.
 2. Configure the following settings:
    * **System Cleanup Action:** `Enter System Out-of-Box Experience (OOBE)`
