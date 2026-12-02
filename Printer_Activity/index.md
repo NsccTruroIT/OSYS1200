@@ -1,5 +1,8 @@
 ### In-Class Activity: Network Printer Installation
 
+> **Important – Complete Inside Your Proxmox Windows 11 VM (NOT the Physical Lab PC):**  
+> If you see **"Quota Management: You are not allowed to print because your user is not known to the system (`...@nscctruro.ca`)"**, you are trying to print from the physical Room 312 workstation instead of your Proxmox VM. Physical lab PCs run campus Quota Management (which does not recognize `@nscctruro.ca` accounts) and restrict local driver/port changes. Connect to your **Proxmox Windows 11 VM** first—it has no Quota Management restriction, gives you local Administrator rights, and connects directly to `10.20.0.2` on the Lab VLAN.
+
 **Scenario:**
 A network printer has been set up in the lab (Room 312) for student use. Your task is to connect your Windows 11 machine to this printer. This will involve verifying network connectivity, gathering information from its web page, pre-staging the driver, installing the printer manually, and verifying your work.
 
